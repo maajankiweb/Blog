@@ -259,6 +259,17 @@ export default function ProductsClientGrid({ initialProducts }: ProductsClientGr
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {displayedProducts.map((product) => {
           const isExternal = Boolean(product.externalUrl) || product.type === "external";
+          const isSuperprofile = product.externalUrl?.includes("superprofile");
+          const isAmazon = product.externalUrl?.includes("amazon") || product.externalUrl?.includes("amzn");
+          const domainLabel = product.externalUrl
+            ? (() => {
+                try {
+                  return new URL(product.externalUrl).hostname.replace(/^www\./, "");
+                } catch {
+                  return isSuperprofile ? "superprofile.bio" : isAmazon ? "amzn.in" : "partner";
+                }
+              })()
+            : "maajankiwebtech.com";
           return (
             <div
               key={product.id}
@@ -275,7 +286,7 @@ export default function ProductsClientGrid({ initialProducts }: ProductsClientGr
 
                   <div className="flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-white border border-slate-200 text-[10px] font-mono text-slate-500 max-w-[170px] truncate">
                     <HiLockClosed className="w-2.5 h-2.5 text-slate-400 shrink-0" />
-                    <span className="truncate">{isExternal ? "amzn.in" : "maajankiwebtech.com"}</span>
+                    <span className="truncate">{domainLabel}</span>
                   </div>
 
                   <Link
@@ -353,7 +364,7 @@ export default function ProductsClientGrid({ initialProducts }: ProductsClientGr
                     </span>
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-50 border border-slate-200 text-[10px] text-slate-600 font-medium">
                       <HiCheckCircle size={12} className="text-emerald-600 shrink-0" />
-                      <span>{isExternal ? "Kindle / Print" : "Full Source"}</span>
+                      <span>{isSuperprofile ? "Instant Download" : isAmazon ? "Kindle / Print" : isExternal ? "Direct Access" : "Full Source"}</span>
                     </span>
                   </div>
                 </div>
@@ -377,10 +388,14 @@ export default function ProductsClientGrid({ initialProducts }: ProductsClientGr
                     href={product.externalUrl}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#FF9900] hover:bg-[#E88B00] text-slate-950 text-xs font-black uppercase tracking-wider transition-all shadow-xs active:scale-95"
-                    title={product.buttonText || "Buy on Amazon"}
+                    className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider transition-all shadow-xs active:scale-95 ${
+                      isAmazon
+                        ? "bg-[#FF9900] hover:bg-[#E88B00] text-slate-950"
+                        : "bg-[#DC2564] hover:bg-[#B81D52] text-white shadow-[#DC2564]/20"
+                    }`}
+                    title={product.buttonText || (isSuperprofile ? "Download on SuperProfile" : "Buy Product")}
                   >
-                    <span>{product.buttonText || "Buy Product"}</span>
+                    <span>{product.buttonText || (isSuperprofile ? "Get Download" : "Buy Product")}</span>
                     <HiArrowTopRightOnSquare size={14} className="shrink-0" />
                   </a>
                 ) : (

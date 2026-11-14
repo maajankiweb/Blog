@@ -72,16 +72,24 @@ export default async function HomepageProductsSection() {
                         {product.category || "Digital Asset"}
                       </span>
                       {product.externalUrl && (
-                        <span className="text-amber-800 font-bold uppercase tracking-wider text-[9px] bg-amber-100/90 px-1.5 py-0.5 rounded border border-amber-300">
-                          Amazon
+                        <span className="text-[#DC2564] font-bold uppercase tracking-wider text-[9px] bg-[#FDF2F5] px-1.5 py-0.5 rounded border border-[#FBCFE8]">
+                          {product.externalUrl.includes("superprofile")
+                            ? "SuperProfile"
+                            : product.externalUrl.includes("amazon") || product.externalUrl.includes("amzn")
+                            ? "Amazon"
+                            : "Partner"}
                         </span>
                       )}
                     </div>
                     <span className={`text-[11px] font-medium flex items-center gap-1 ${
-                      product.externalUrl ? "text-amber-700" : "text-emerald-600"
+                      product.externalUrl?.includes("amazon") ? "text-amber-700" : "text-emerald-600"
                     }`}>
                       <HiCheckBadge className="w-3.5 h-3.5" />
-                      {product.externalUrl ? "Amazon Kindle" : "Instant Delivery"}
+                      {product.externalUrl?.includes("superprofile")
+                        ? "Instant Download"
+                        : product.externalUrl?.includes("amazon")
+                        ? "Amazon Kindle"
+                        : "Instant Delivery"}
                     </span>
                   </div>
 
@@ -102,7 +110,11 @@ export default async function HomepageProductsSection() {
               <div className="pt-3 border-t border-slate-100 mt-4 flex items-center justify-between">
                 <div>
                   <span className="text-[10px] text-slate-400 block uppercase font-mono">
-                    {product.externalUrl ? "Amazon Listing" : "Lifetime License"}
+                    {product.externalUrl?.includes("superprofile")
+                      ? "Instant Download"
+                      : product.externalUrl?.includes("amazon")
+                      ? "Amazon Listing"
+                      : "Lifetime License"}
                   </span>
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-lg font-black text-slate-900">{product.price}</span>

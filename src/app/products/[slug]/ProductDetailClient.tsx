@@ -31,6 +31,8 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
   const [addedToast, setAddedToast] = useState(false);
 
   const isExternal = Boolean(product.externalUrl) || product.type === "external";
+  const isSuperprofile = product.externalUrl?.includes("superprofile");
+  const isAmazon = product.externalUrl?.includes("amazon") || product.externalUrl?.includes("amzn");
 
   const handleAddToCart = () => {
     addToCart(product);
@@ -128,7 +130,7 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                 </span>
                 {isExternal && (
                   <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#FDF2F5] text-[#DC2564] uppercase tracking-wider border border-[#FBCFE8]">
-                    Amazon India
+                    {product.badge || (isSuperprofile ? "SuperProfile" : isAmazon ? "Amazon India" : "Partner Store")}
                   </span>
                 )}
               </div>
@@ -203,7 +205,11 @@ export default function ProductDetailClient({ product, relatedProducts }: Produc
                 <HiArrowTopRightOnSquare className="w-4 h-4 shrink-0 text-white" />
               </a>
               <p className="text-[11px] text-center text-slate-400">
-                Official store listing. Purchases are fulfilled securely by Amazon / Author.
+                {isSuperprofile
+                  ? "Official digital release. Instant downloads & secure UPI payments fulfilled via SuperProfile."
+                  : isAmazon
+                  ? "Official store listing. Purchases are fulfilled securely by Amazon / Author."
+                  : "Official store listing. Instant access fulfilled securely by partner platform."}
               </p>
             </div>
           ) : (
