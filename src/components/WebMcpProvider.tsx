@@ -66,7 +66,7 @@ export default function WebMcpProvider() {
                   name: "Custom Web App & Technical SEO Package",
                   price: "From ₹15,000",
                   category: "Agency Services",
-                  url: "https://blog.maajankiwebtech.com/tools/website-cost-calculator",
+                  url: "https://blog.maajankiwebtech.com/contact",
                 },
               ],
             });

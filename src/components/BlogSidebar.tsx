@@ -482,7 +482,14 @@ export default function BlogSidebar({
             <Send className="w-4 h-4 text-[#DC2564]" />
             <span>Request a Call Back</span>
           </h3>
-          <form onSubmit={handleCallbackSubmit} className="space-y-3">
+          <form
+            onSubmit={handleCallbackSubmit}
+            className="space-y-3"
+            {...({
+              toolname: "request_callback",
+              tooldescription: "Request a callback from MJ Digital Agency for SEO, Web Development, or Digital Marketing services.",
+            } as any)}
+          >
             <input
               type="text"
               required
@@ -824,7 +831,7 @@ export default function BlogSidebar({
             </span>
           </div>
 
-          <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+          <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
             <p className="text-[11px] font-bold text-slate-900">
               {selectedFullDate}
             </p>
@@ -845,6 +852,36 @@ export default function BlogSidebar({
                 No dispatches published on this day.
               </p>
             )}
+            <div className="pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+              <a
+                href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
+                  selectedDayPosts[0]
+                    ? `Read: ${selectedDayPosts[0].title}`
+                    : "MJ Digital Blog & Consultation"
+                )}&dates=${`${calYear}${String(calMonth + 1).padStart(2, "0")}${String(selectedDay).padStart(2, "0")}`}/${`${calYear}${String(calMonth + 1).padStart(2, "0")}${String(selectedDay).padStart(2, "0")}`}&details=${encodeURIComponent(
+                  selectedDayPosts[0]
+                    ? `https://blog.maajankiwebtech.com/blog/${selectedDayPosts[0].slug}`
+                    : "https://blog.maajankiwebtech.com"
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#DC2564] hover:underline"
+              >
+                <CalendarIcon className="w-3 h-3" />
+                <span>Add to Google Calendar</span>
+              </a>
+              <a
+                href={`https://calendar.google.com/calendar/r?cid=${encodeURIComponent(
+                  "https://blog.maajankiwebtech.com/api/calendar.ics"
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-500 hover:text-slate-800"
+              >
+                <span>Sync Feed</span>
+                <ExternalLink className="w-2.5 h-2.5" />
+              </a>
+            </div>
           </div>
         </div>
       )}

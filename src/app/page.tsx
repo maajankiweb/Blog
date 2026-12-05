@@ -229,11 +229,15 @@ export default async function Home(props: PageProps) {
                 </Link>
               </div>
 
-              {/* Search bar — Clean inline input */}
+              {/* Search bar — Clean inline input (WebMCP declarative tool) */}
               <form
                 action="/search"
                 method="GET"
                 className="w-full max-w-lg mb-8"
+                {...({
+                  toolname: "search_articles",
+                  tooldescription: "Search blog articles, technical guides, and SEO tutorials on MJ Digital Blog",
+                } as any)}
               >
                 <div className="relative flex items-center">
                   <MdSearch
