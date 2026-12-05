@@ -634,9 +634,6 @@ export default function BlogSidebar({
                 <FaInstagram className="w-3 h-3 text-[#f09433]" />
                 <span>{activeIgPost.type}</span>
               </span>
-              <span className="absolute bottom-3 right-3 text-[10px] font-bold bg-black/70 text-white px-2 py-0.5 rounded-full">
-                {igIndex + 1} / {igPosts.length}
-              </span>
             </a>
 
             {/* Post Footer (Only Post, No Caption) */}
