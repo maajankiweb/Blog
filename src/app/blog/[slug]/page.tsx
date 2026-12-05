@@ -2,7 +2,8 @@ import { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPostBySlug, getComments, getPosts, WPPost, cleanHtmlText } from "@/lib/wordpress";
+import { getPostBySlug, getComments, getPosts, getCategories, WPPost, WPCategory, cleanHtmlText } from "@/lib/wordpress";
+import BlogSidebar, { toSidebarPosts } from "@/components/BlogSidebar";
 import { getProducts, WordPressProduct } from "@/lib/wordpress/products";
 import CommentForm from "@/components/CommentForm";
 import FaqSection from "@/components/FaqSection";
@@ -106,6 +107,7 @@ export default async function PostPage(props: PageProps) {
   let post = null;
   let comments: any[] = [];
   let relatedPosts: WPPost[] = [];
+  let categories: WPCategory[] = [];
   let latestProduct: WordPressProduct | null = null;
   let errorMsg = "";
 
@@ -122,14 +124,16 @@ export default async function PostPage(props: PageProps) {
       const postCategories = post._embedded?.['wp:term']?.[0] || [];
       const primaryCategory = postCategories[0];
 
-      const [fetchedComments, fetchedRelated] = await Promise.all([
+      const [fetchedComments, fetchedRelated, fetchedCategories] = await Promise.all([
         getComments(post.id),
         primaryCategory 
           ? getPosts({ category: primaryCategory.id, perPage: 4 }) 
-          : getPosts({ perPage: 4 })
+          : getPosts({ perPage: 4 }),
+        getCategories({ perPage: 15 }).catch(() => []),
       ]);
       
       comments = fetchedComments;
+      categories = (fetchedCategories || []).filter((c) => c.count > 0);
       relatedPosts = fetchedRelated
         .filter((p) => p.id !== post!.id)
         .slice(0, 3);
@@ -591,6 +595,12 @@ export default async function PostPage(props: PageProps) {
                   </Link>
                 </div>
               )}
+
+              {/* Adzynix-style Unified Sidebar Widgets: Categories, Popular Posts, Services, Instagram, Service Ad, Calendar, Contact */}
+              <BlogSidebar
+                categories={categories}
+                posts={toSidebarPosts(relatedPosts)}
+              />
 
               {/* YouTube Channel Banner */}
               <YoutubeAdCard />

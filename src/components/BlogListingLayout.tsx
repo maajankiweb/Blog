@@ -12,6 +12,7 @@ import HostingerAdCard from "./HostingerAdCard";
 import YoutubeAdCard from "./YoutubeAdCard";
 import MaajankiAdCard from "./MaajankiAdCard";
 import BrewPluseAdCard from "./BrewPluseAdCard";
+import BlogSidebar, { toSidebarPosts } from "./BlogSidebar";
 
 interface BlogListingLayoutProps {
   initialPosts: WPPost[];
@@ -402,6 +403,14 @@ export default function BlogListingLayout({
                 </Link>
               </div>
             )}
+
+            {/* Adzynix-style Unified Sidebar Widgets: Categories, Popular Posts, Services, Instagram, Service Ad, Calendar, Contact */}
+            <BlogSidebar
+              categories={categories}
+              posts={toSidebarPosts(initialPosts)}
+              activeCategoryId={activeCategoryId}
+              onSelectCategory={handleCategoryClick}
+            />
 
             {/* Popular Tags */}
             {tags && tags.length > 0 && (

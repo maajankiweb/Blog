@@ -18,6 +18,7 @@ import TrustedTechnologies from "@/components/TrustedTechnologies";
 import FounderSection from "@/components/FounderSection";
 import HomepageFinalCta from "@/components/HomepageFinalCta";
 import HomepageProductsSection from "@/components/HomepageProductsSection";
+import BlogSidebar, { toSidebarPosts } from "@/components/BlogSidebar";
 import {
   HiArrowRight,
   HiArrowPath,
@@ -93,11 +94,11 @@ export default async function Home(props: PageProps) {
 
   const mainFeaturedPost = posts[0];
   const rightFeaturedPosts = posts.slice(1, 5);
-  // Show 6 latest published blog cards (2 balanced 3-col rows) under "Latest Dispatches"
-  const latestPosts = posts.slice(5, 11);
-  // Keep ticker concise (5 items) to reduce duplicate DOM & HTML token weight
-  const tickerPosts = posts.length > 5 ? posts.slice(4, 9) : posts.slice(0, 5);
-  const trendingPosts = posts.slice(11, 14);
+  // Show 6 newest live blog cards starting from the latest post under "Latest Dispatches"
+  const latestPosts = posts.slice(0, 6);
+  // Breaking News ticker always starts from the newest live posts
+  const tickerPosts = posts.slice(0, 5);
+  const trendingPosts = posts.slice(6, 9);
 
   type TopicIconComponent = React.ComponentType<{
     size?: number;
@@ -681,11 +682,16 @@ export default async function Home(props: PageProps) {
                 </div>
               </div>
 
+              {/* Adzynix-style Unified Sidebar Widgets: Categories, Services, Instagram, Service Ad, Calendar */}
+              <BlogSidebar
+                categories={categories}
+                posts={toSidebarPosts(posts)}
+                showPopularPosts={false}
+                showContact={false}
+              />
+
               {/* Hostinger Ad Box */}
               <HostingerAdCard />
-
-              {/* Maajanki Web Tech Agency Ad */}
-              <MaajankiAdCard />
 
               {/* BrewPluse Cafe Management Software Ad */}
               <BrewPluseAdCard />

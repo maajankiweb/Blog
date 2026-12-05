@@ -1,0 +1,756 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import {
+  Calendar as CalendarIcon,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  Clock,
+  ExternalLink,
+  Flame,
+  Layers,
+  Mail,
+  Megaphone,
+  Phone,
+  Sparkles,
+  Check,
+  Code2,
+  Search,
+  Globe,
+  ShoppingBag,
+  Cpu,
+  Palette,
+} from "lucide-react";
+import {
+  FaFacebookF,
+  FaInstagram,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaYoutube,
+} from "react-icons/fa6";
+import type { WPCategory, WPPost } from "@/lib/wordpress";
+
+export interface SidebarPost {
+  id: number;
+  slug: string;
+  date: string;
+  title: string;
+  imageUrl?: string;
+  categoryName?: string;
+}
+
+export function toSidebarPosts(posts: WPPost[]): SidebarPost[] {
+  return posts.map((post) => ({
+    id: post.id,
+    slug: post.slug,
+    date: post.date,
+    title: (post.title?.rendered || "")
+      .replace(/<[^>]*>/g, "")
+      .replace(/&#8217;/g, "'")
+      .replace(/&#8220;/g, '"')
+      .replace(/&#8221;/g, '"')
+      .replace(/&#8211;/g, "–")
+      .replace(/&amp;/g, "&")
+      .trim(),
+    imageUrl: post._embedded?.["wp:featuredmedia"]?.[0]?.source_url,
+    categoryName: post._embedded?.["wp:term"]?.[0]?.[0]?.name || "Dispatch",
+  }));
+}
+
+interface InstagramPostItem {
+  id: string;
+  type: "Post" | "Reel";
+  date: string;
+  badge: string;
+  headline: string;
+  caption: string;
+  url: string;
+  gradient: string;
+}
+
+const INSTAGRAM_POSTS: InstagramPostItem[] = [
+  {
+    id: "ig-1",
+    type: "Post",
+    date: "Dec 2026",
+    badge: "SEO & Growth",
+    headline: "Why Headless WordPress + Next.js Outperforms Traditional Themes",
+    caption:
+      "Slow WordPress themes cost you rankings and conversions. Pairing Headless WordPress with Next.js 16 delivers sub-second TTFB, instant indexing, and clean Core Web Vitals for Indian & global brands. Ready to upgrade your stack? DM us 'NEXTJS' or visit maajankiwebtech.com.",
+    url: "https://www.instagram.com/maajankiwebtech/",
+    gradient: "from-[#14213D] via-[#1E293B] to-[#DC2564]",
+  },
+  {
+    id: "ig-2",
+    type: "Post",
+    date: "Nov 2026",
+    badge: "Digital Marketing",
+    headline: "Local SEO Checklist for Businesses in Bihar & Across India",
+    caption:
+      "Want more inbound calls from Google Search & Maps? 1) Optimize your Google Business Profile weekly, 2) Build location-specific service pages, 3) Publish helpful local guides, 4) Add LocalBusiness JSON-LD schema. Save this checklist and grow organically with MJ Digital.",
+    url: "https://www.instagram.com/maajankiwebtech/",
+    gradient: "from-[#DC2564] via-[#9D174D] to-[#14213D]",
+  },
+  {
+    id: "ig-3",
+    type: "Post",
+    date: "Nov 2026",
+    badge: "SaaS & POS",
+    headline: "BrewPluse: Cloud Cafe & Restaurant Billing Software",
+    caption:
+      "Running a cafe or restaurant? Manage KOT, GST billing, table orders, and inventory from any device with BrewPluse POS — built by MJ Digital for fast-growing food businesses. Book a free live demo today at brewpluse.com.",
+    url: "https://www.instagram.com/maajankiwebtech/",
+    gradient: "from-[#0F172A] via-[#312E81] to-[#DC2564]",
+  },
+];
+
+const SERVICES_LIST = [
+  { label: "Technical SEO", icon: Search, href: "/contact" },
+  { label: "Next.js Web Dev", icon: Code2, href: "/contact" },
+  { label: "Headless WP", icon: Globe, href: "/contact" },
+  { label: "E-Commerce", icon: ShoppingBag, href: "/products" },
+  { label: "AI Automation", icon: Cpu, href: "/contact" },
+  { label: "UI/UX & Brand", icon: Palette, href: "/contact" },
+];
+
+export interface BlogSidebarProps {
+  categories?: WPCategory[];
+  posts?: SidebarPost[];
+  activeCategoryId?: number;
+  onSelectCategory?: (categoryId?: number) => void;
+  showCategories?: boolean;
+  showPopularPosts?: boolean;
+  showServices?: boolean;
+  showInstagram?: boolean;
+  showServiceAd?: boolean;
+  showCalendar?: boolean;
+  showContact?: boolean;
+}
+
+export default function BlogSidebar({
+  categories = [],
+  posts = [],
+  activeCategoryId,
+  onSelectCategory,
+  showCategories = true,
+  showPopularPosts = true,
+  showServices = true,
+  showInstagram = true,
+  showServiceAd = true,
+  showCalendar = true,
+  showContact = true,
+}: BlogSidebarProps) {
+  // ── 1. Categories Collapse State ──────────────────────────────
+  const [catsOpen, setCatsOpen] = useState(true);
+
+  // ── 2. Popular Posts Carousel State ───────────────────────────
+  const popularPosts = useMemo(() => posts.slice(0, 5), [posts]);
+  const [popIndex, setPopIndex] = useState(0);
+
+  // ── 3. Instagram Carousel State ───────────────────────────────
+  const [igIndex, setIgIndex] = useState(0);
+
+  // ── 4. Content Calendar State ─────────────────────────────────
+  const [calDate, setCalDate] = useState(() => new Date());
+  const [selectedDay, setSelectedDay] = useState<number>(() => new Date().getDate());
+  const [istClock, setIstClock] = useState<string>("");
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const now = new Date();
+        const formatted = now.toLocaleTimeString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+        });
+        setIstClock(`${formatted} IST`);
+      } catch {
+        setIstClock("IST");
+      }
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const calYear = calDate.getFullYear();
+  const calMonth = calDate.getMonth();
+  const monthLabel = calDate.toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+  });
+  const firstDayOfWeek = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+
+  const postsByDay = useMemo(() => {
+    const map = new Map<number, SidebarPost[]>();
+    for (const p of posts) {
+      const d = new Date(p.date);
+      if (d.getFullYear() === calYear && d.getMonth() === calMonth) {
+        const day = d.getDate();
+        const list = map.get(day) || [];
+        list.push(p);
+        map.set(day, list);
+      }
+    }
+    return map;
+  }, [posts, calYear, calMonth]);
+
+  const today = new Date();
+  const isCurrentMonth =
+    today.getFullYear() === calYear && today.getMonth() === calMonth;
+
+  const selectedFullDate = new Date(calYear, calMonth, selectedDay).toLocaleDateString(
+    "en-US",
+    {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }
+  );
+  const selectedDayPosts = postsByDay.get(selectedDay) || [];
+
+  const activePopPost = popularPosts[popIndex];
+  const activeIgPost = INSTAGRAM_POSTS[igIndex];
+
+  return (
+    <div className="space-y-6">
+      {/* 1. CATEGORIES WIDGET */}
+      {showCategories && categories.length > 0 && (
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs">
+          <button
+            type="button"
+            onClick={() => setCatsOpen((v) => !v)}
+            className="w-full flex items-center justify-between text-left"
+          >
+            <span className="flex items-center gap-2.5 text-sm font-extrabold text-slate-900">
+              <Layers className="w-4 h-4 text-[#DC2564]" />
+              <span>Categories</span>
+            </span>
+            {catsOpen ? (
+              <ChevronUp className="w-4 h-4 text-slate-400" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-slate-400" />
+            )}
+          </button>
+
+          {catsOpen && (
+            <div className="mt-4 space-y-1">
+              {onSelectCategory && (
+                <button
+                  type="button"
+                  onClick={() => onSelectCategory(undefined)}
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors ${
+                    !activeCategoryId
+                      ? "bg-[#FDF2F5] text-[#DC2564]"
+                      : "text-slate-700 hover:bg-slate-50"
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <span
+                      className={`w-4 h-4 rounded-[5px] border flex items-center justify-center ${
+                        !activeCategoryId
+                          ? "bg-[#DC2564] border-[#DC2564] text-white"
+                          : "border-slate-300 bg-white"
+                      }`}
+                    >
+                      {!activeCategoryId && <Check className="w-3 h-3 stroke-[3]" />}
+                    </span>
+                    <span>All Topics</span>
+                  </span>
+                </button>
+              )}
+
+              {categories.map((cat) => {
+                const isActive = activeCategoryId === cat.id;
+                const rowContent = (
+                  <>
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className={`w-4 h-4 rounded-[5px] border flex items-center justify-center shrink-0 transition-colors ${
+                          isActive
+                            ? "bg-[#DC2564] border-[#DC2564] text-white"
+                            : "border-slate-300 bg-white group-hover:border-[#DC2564]/60"
+                        }`}
+                      >
+                        {isActive && <Check className="w-3 h-3 stroke-[3]" />}
+                      </span>
+                      <span className="truncate">{cat.name}</span>
+                    </span>
+                    <span className="text-[11px] font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full shrink-0">
+                      {cat.count}
+                    </span>
+                  </>
+                );
+
+                if (onSelectCategory) {
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => onSelectCategory(cat.id)}
+                      className={`group w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-colors ${
+                        isActive
+                          ? "bg-[#FDF2F5] text-[#DC2564] font-semibold"
+                          : "text-slate-700 hover:bg-slate-50"
+                      }`}
+                    >
+                      {rowContent}
+                    </button>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={cat.id}
+                    href={`/category/${cat.slug}`}
+                    className={`group w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-medium transition-colors ${
+                      isActive
+                        ? "bg-[#FDF2F5] text-[#DC2564] font-semibold"
+                        : "text-slate-700 hover:bg-slate-50"
+                    }`}
+                  >
+                    {rowContent}
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* 2. POPULAR POSTS CAROUSEL WIDGET */}
+      {showPopularPosts && popularPosts.length > 0 && activePopPost && (
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
+              <Flame className="w-4 h-4 text-[#DC2564]" />
+              <span>Popular Posts</span>
+            </h3>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Previous popular post"
+                disabled={popIndex === 0}
+                onClick={() => setPopIndex((i) => Math.max(0, i - 1))}
+                className="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:border-[#DC2564] hover:text-[#DC2564] disabled:opacity-35 transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next popular post"
+                disabled={popIndex >= popularPosts.length - 1}
+                onClick={() =>
+                  setPopIndex((i) => Math.min(popularPosts.length - 1, i + 1))
+                }
+                className="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:border-[#DC2564] hover:text-[#DC2564] disabled:opacity-35 transition-colors"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <Link
+            href={`/blog/${activePopPost.slug}`}
+            className="group block bg-slate-50 border border-slate-200/80 hover:border-[#DC2564]/45 rounded-xl overflow-hidden transition-all"
+          >
+            {activePopPost.imageUrl && (
+              <div className="relative aspect-[16/10] w-full bg-slate-200 overflow-hidden">
+                <Image
+                  src={activePopPost.imageUrl}
+                  alt={activePopPost.title}
+                  fill
+                  sizes="320px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+            )}
+            <div className="p-4">
+              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#FDF2F5] text-[#DC2564] mb-2">
+                {activePopPost.categoryName}
+              </span>
+              <h4 className="font-bold text-sm text-slate-900 line-clamp-2 group-hover:text-[#DC2564] transition-colors leading-snug mb-3">
+                {activePopPost.title}
+              </h4>
+              <div className="pt-2.5 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+                <span suppressHydrationWarning>
+                  {new Date(activePopPost.date).toLocaleDateString("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    year: "numeric",
+                  })}
+                </span>
+                <span className="w-7 h-7 rounded-full border border-[#DC2564]/40 text-[#DC2564] group-hover:bg-[#DC2564] group-hover:text-white flex items-center justify-center transition-colors">
+                  <ChevronRight className="w-3.5 h-3.5" />
+                </span>
+              </div>
+            </div>
+          </Link>
+        </div>
+      )}
+
+      {/* 3. OUR SERVICES 2-COL GRID WIDGET */}
+      {showServices && (
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs">
+          <h3 className="flex items-center gap-2 text-sm font-extrabold text-slate-900 mb-4">
+            <Megaphone className="w-4 h-4 text-[#DC2564]" />
+            <span>Our Services</span>
+          </h3>
+          <div className="grid grid-cols-2 gap-2.5 mb-3.5">
+            {SERVICES_LIST.map((srv) => {
+              const Icon = srv.icon;
+              return (
+                <Link
+                  key={srv.label}
+                  href={srv.href}
+                  className="bg-slate-50 hover:bg-[#FDF2F5] border border-slate-200/80 hover:border-[#DC2564]/40 rounded-xl p-3 flex flex-col items-center text-center gap-1.5 transition-all hover:-translate-y-0.5 group"
+                >
+                  <Icon className="w-4 h-4 text-[#DC2564]" />
+                  <span className="text-xs font-semibold text-slate-800 group-hover:text-[#DC2564]">
+                    {srv.label}
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+          <Link
+            href="/contact"
+            className="block w-full text-center py-2.5 px-4 rounded-xl bg-[#FDF2F5] border border-[#FBCFE8] text-[#DC2564] hover:bg-[#DC2564] hover:text-white font-bold text-xs transition-colors"
+          >
+            View All Services →
+          </Link>
+        </div>
+      )}
+
+      {/* 4. INSTAGRAM COMPLETE POST WIDGET */}
+      {showInstagram && activeIgPost && (
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
+              <FaInstagram className="w-4 h-4 text-[#DC2743]" />
+              <span>Instagram Posts</span>
+            </h3>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                aria-label="Previous Instagram post"
+                onClick={() =>
+                  setIgIndex((i) => (i - 1 + INSTAGRAM_POSTS.length) % INSTAGRAM_POSTS.length)
+                }
+                className="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:border-[#DC2743] hover:text-[#DC2743] transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                aria-label="Next Instagram post"
+                onClick={() => setIgIndex((i) => (i + 1) % INSTAGRAM_POSTS.length)}
+                className="w-7 h-7 rounded-lg border border-slate-200 flex items-center justify-center text-slate-600 hover:border-[#DC2743] hover:text-[#DC2743] transition-colors"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200/80 rounded-xl overflow-hidden">
+            {/* Square 1:1 Post Visual */}
+            <div
+              className={`aspect-square w-full bg-gradient-to-br ${activeIgPost.gradient} p-5 flex flex-col justify-between text-white relative`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider bg-white/15 backdrop-blur-xs px-2.5 py-1 rounded-full">
+                  <FaInstagram className="w-3 h-3" />
+                  <span>{activeIgPost.type}</span>
+                </span>
+                <span className="text-[11px] font-semibold text-white/80">
+                  @maajankiwebtech
+                </span>
+              </div>
+
+              <div>
+                <span className="inline-block text-[10px] font-extrabold uppercase tracking-widest text-[#FBCFE8] mb-2">
+                  {activeIgPost.badge}
+                </span>
+                <h4 className="font-black text-base leading-snug">
+                  {activeIgPost.headline}
+                </h4>
+              </div>
+
+              <div className="flex items-center justify-between text-[11px] text-white/75 pt-3 border-t border-white/15">
+                <span>MJ Digital Official</span>
+                <span>{activeIgPost.date}</span>
+              </div>
+            </div>
+
+            {/* Complete Post Caption */}
+            <div className="p-4 space-y-3">
+              <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line">
+                {activeIgPost.caption}
+              </p>
+              <div className="pt-2 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+                <span className="flex items-center gap-1.5">
+                  <CalendarIcon className="w-3.5 h-3.5 text-[#DC2743]" />
+                  <span>{activeIgPost.date}</span>
+                </span>
+                <a
+                  href={activeIgPost.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-bold text-[#DC2743] hover:underline"
+                >
+                  <span>Open Post</span>
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href="https://www.instagram.com/maajankiwebtech/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl text-white font-extrabold text-[11px] tracking-wider uppercase shadow-sm hover:opacity-95 transition-opacity bg-gradient-to-r from-[#f09433] via-[#dc2743] to-[#bc1888]"
+          >
+            <FaInstagram className="w-3.5 h-3.5" />
+            <span>Follow @maajankiwebtech</span>
+          </a>
+        </div>
+      )}
+
+      {/* 5. SERVICE ADVERTISEMENT POST WIDGET */}
+      {showServiceAd && (
+        <div className="bg-[#0f172a] border border-slate-800 rounded-2xl overflow-hidden shadow-md text-white">
+          <div className="text-center py-1.5 border-b border-slate-800 text-[10px] font-bold tracking-[0.18em] uppercase text-slate-400">
+            Advertisement
+          </div>
+          <div className="p-5 space-y-3.5">
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest text-[#FBCFE8] bg-[#DC2564]/20 border border-[#DC2564]/30 px-2.5 py-0.5 rounded-full">
+              <Sparkles className="w-3 h-3" />
+              <span>Agency Services</span>
+            </div>
+            <h4 className="font-black text-base leading-snug">
+              Need a High-Converting Next.js Website or Technical SEO Audit?
+            </h4>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Launch a fast, SEO-ready website, headless WordPress platform, or digital store engineered by MJ Digital.
+            </p>
+            <div className="pt-1 flex items-center gap-2.5">
+              <Link
+                href="/contact"
+                className="flex-1 text-center py-2.5 px-3.5 rounded-xl bg-[#DC2564] hover:bg-[#B81D52] text-white font-bold text-xs transition-colors"
+              >
+                Book Free Consultation
+              </Link>
+              <a
+                href="https://maajankiwebtech.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-xs transition-colors"
+              >
+                Agency ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* 6. CONTENT CALENDAR WIDGET */}
+      {showCalendar && (
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <h3 className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
+              <CalendarIcon className="w-4 h-4 text-[#DC2564]" />
+              <span>Content Calendar</span>
+            </h3>
+            <span
+              suppressHydrationWarning
+              className="inline-flex items-center gap-1 text-[10px] font-bold text-[#DC2564] bg-[#FDF2F5] border border-[#FBCFE8] px-2.5 py-0.5 rounded-full shrink-0"
+            >
+              <Clock className="w-3 h-3" />
+              <span>{istClock || "IST"}</span>
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between mb-3">
+            <button
+              type="button"
+              aria-label="Previous month"
+              onClick={() => {
+                setCalDate(new Date(calYear, calMonth - 1, 1));
+                setSelectedDay(1);
+              }}
+              className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-[#DC2564] hover:bg-[#FDF2F5] transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <span className="text-xs font-extrabold text-slate-900">
+              {monthLabel}
+            </span>
+            <button
+              type="button"
+              aria-label="Next month"
+              onClick={() => {
+                setCalDate(new Date(calYear, calMonth + 1, 1));
+                setSelectedDay(1);
+              }}
+              className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-200 flex items-center justify-center text-[#DC2564] hover:bg-[#FDF2F5] transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-7 gap-1 text-center mb-1.5">
+            {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
+              <span key={i} className="text-[10px] font-bold text-slate-400 py-1">
+                {d}
+              </span>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-7 gap-1">
+            {Array.from({ length: firstDayOfWeek }).map((_, idx) => (
+              <div key={`empty-${idx}`} className="aspect-square" />
+            ))}
+            {Array.from({ length: daysInMonth }).map((_, idx) => {
+              const day = idx + 1;
+              const hasPosts = postsByDay.has(day);
+              const isSelected = selectedDay === day;
+              const isToday = isCurrentMonth && today.getDate() === day;
+
+              return (
+                <button
+                  key={day}
+                  type="button"
+                  onClick={() => setSelectedDay(day)}
+                  className={`aspect-square rounded-lg text-[11px] font-semibold flex flex-col items-center justify-center relative transition-colors border ${
+                    isSelected
+                      ? "bg-[#FDF2F5] border-[#DC2564] text-[#DC2564] font-bold"
+                      : isToday
+                        ? "bg-slate-100 border-slate-300 text-slate-900 font-bold"
+                        : "bg-slate-50/70 border-slate-100 text-slate-700 hover:border-slate-300"
+                  }`}
+                >
+                  <span>{day}</span>
+                  {hasPosts && (
+                    <span className="w-1 h-1 rounded-full bg-[#DC2564] absolute bottom-1" />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="mt-3 flex items-center gap-4 text-[10px] text-slate-500">
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#DC2564]" />
+              <span>Post published</span>
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-2 h-2 rounded-full bg-slate-400" />
+              <span>Today</span>
+            </span>
+          </div>
+
+          <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
+            <p className="text-[11px] font-bold text-slate-900">
+              {selectedFullDate}
+            </p>
+            {selectedDayPosts.length > 0 ? (
+              <div className="space-y-1">
+                {selectedDayPosts.map((p) => (
+                  <Link
+                    key={p.id}
+                    href={`/blog/${p.slug}`}
+                    className="block text-xs font-medium text-[#DC2564] hover:underline line-clamp-1"
+                  >
+                    → {p.title}
+                  </Link>
+                ))}
+              </div>
+            ) : (
+              <p className="text-[11px] text-slate-500">
+                No dispatches published on this day.
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* 7. CONTACT & SOCIALS WIDGET */}
+      {showContact && (
+        <div className="bg-white border border-slate-200/90 rounded-2xl p-5 shadow-2xs space-y-4">
+          <h3 className="text-sm font-extrabold text-slate-900">
+            Connect With MJ Digital
+          </h3>
+          <div className="space-y-2 text-xs">
+            <a
+              href="mailto:info@maajankiwebtech.com"
+              className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 hover:border-[#DC2564]/40 transition-colors"
+            >
+              <Mail className="w-4 h-4 text-[#DC2564] shrink-0" />
+              <span className="truncate font-medium">info@maajankiwebtech.com</span>
+            </a>
+            <a
+              href="tel:+919006543913"
+              className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-slate-700 hover:border-[#DC2564]/40 transition-colors"
+            >
+              <Phone className="w-4 h-4 text-[#DC2564] shrink-0" />
+              <span className="font-medium">+91-9006543913</span>
+            </a>
+          </div>
+          <div className="flex items-center gap-2.5 pt-1">
+            {[
+              {
+                label: "Instagram",
+                href: "https://www.instagram.com/maajankiwebtech/",
+                icon: FaInstagram,
+              },
+              {
+                label: "YouTube",
+                href: "https://www.youtube.com/@Ashishkmj",
+                icon: FaYoutube,
+              },
+              {
+                label: "LinkedIn",
+                href: "https://www.linkedin.com/company/maajankiwebtech",
+                icon: FaLinkedinIn,
+              },
+              {
+                label: "Facebook",
+                href: "https://www.facebook.com/maajankiwebtechllp",
+                icon: FaFacebookF,
+              },
+              {
+                label: "X",
+                href: "https://twitter.com/maajankiwebtech",
+                icon: FaXTwitter,
+              },
+            ].map((soc) => {
+              const Icon = soc.icon;
+              return (
+                <a
+                  key={soc.label}
+                  href={soc.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={soc.label}
+                  className="w-9 h-9 rounded-full bg-[#14213D] hover:bg-[#DC2564] text-white flex items-center justify-center transition-colors shadow-xs"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

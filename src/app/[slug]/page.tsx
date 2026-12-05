@@ -19,6 +19,7 @@ import TableOfContents from "@/components/TableOfContents";
 import AdBanner from '@/components/AdBanner';
 import HostingerAdCard from '@/components/HostingerAdCard';
 import YoutubeAdCard from '@/components/YoutubeAdCard';
+import BlogSidebar, { toSidebarPosts } from '@/components/BlogSidebar';
 import { Clock, Bookmark, Share2, MessageSquare, ArrowLeft, ArrowRight } from "lucide-react";
 import { FaFacebookF, FaLinkedinIn, FaXTwitter, FaPinterestP, FaWhatsapp, FaTelegram, FaRedditAlien } from "react-icons/fa6";
 
@@ -413,6 +414,12 @@ export default async function DynamicSlugPage(props: PageProps) {
                     )}
                   </div>
                 </div>
+
+                {/* Adzynix-style Unified Sidebar Widgets */}
+                <BlogSidebar
+                  posts={toSidebarPosts(relatedPosts)}
+                  showCategories={false}
+                />
 
                 {/* AK Web Master Hub YouTube Channel Banner */}
                 <YoutubeAdCard />
