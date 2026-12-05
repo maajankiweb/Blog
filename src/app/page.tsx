@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { getPosts, getCategories, WPPost, cleanHtmlText } from "@/lib/wordpress";
+import { getPosts, getCategories, WPPost, cleanHtmlText, toSidebarPosts } from "@/lib/wordpress";
 import BlogCard from "@/components/BlogCard";
 import FaqSection from "@/components/FaqSection";
 import StatCard from "@/components/StatCard";
@@ -18,7 +18,7 @@ import TrustedTechnologies from "@/components/TrustedTechnologies";
 import FounderSection from "@/components/FounderSection";
 import HomepageFinalCta from "@/components/HomepageFinalCta";
 import HomepageProductsSection from "@/components/HomepageProductsSection";
-import BlogSidebar, { toSidebarPosts } from "@/components/BlogSidebar";
+import BlogSidebar from "@/components/BlogSidebar";
 import {
   HiArrowRight,
   HiArrowPath,

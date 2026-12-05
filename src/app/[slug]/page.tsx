@@ -11,6 +11,7 @@ import {
   generateArticleJsonLd,
   generateFaqJsonLd,
   cleanHtmlText,
+  toSidebarPosts,
 } from "@/lib/wordpress";
 import CommentForm from "@/components/CommentForm";
 import FaqSection from "@/components/FaqSection";
@@ -19,7 +20,7 @@ import TableOfContents from "@/components/TableOfContents";
 import AdBanner from '@/components/AdBanner';
 import HostingerAdCard from '@/components/HostingerAdCard';
 import YoutubeAdCard from '@/components/YoutubeAdCard';
-import BlogSidebar, { toSidebarPosts } from '@/components/BlogSidebar';
+import BlogSidebar from '@/components/BlogSidebar';
 import { Clock, Bookmark, Share2, MessageSquare, ArrowLeft, ArrowRight } from "lucide-react";
 import { FaFacebookF, FaLinkedinIn, FaXTwitter, FaPinterestP, FaWhatsapp, FaTelegram, FaRedditAlien } from "react-icons/fa6";
 

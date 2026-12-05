@@ -6,13 +6,13 @@ import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Grid, List, Search, Calendar, ChevronLeft, ChevronRight, User } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { WPPost, WPCategory, WPTag, cleanHtmlText } from "@/lib/wordpress";
+import { WPPost, WPCategory, WPTag, cleanHtmlText, toSidebarPosts } from "@/lib/wordpress";
 import AdBanner from "./AdBanner";
 import HostingerAdCard from "./HostingerAdCard";
 import YoutubeAdCard from "./YoutubeAdCard";
 import MaajankiAdCard from "./MaajankiAdCard";
 import BrewPluseAdCard from "./BrewPluseAdCard";
-import BlogSidebar, { toSidebarPosts } from "./BlogSidebar";
+import BlogSidebar from "./BlogSidebar";
 
 interface BlogListingLayoutProps {
   initialPosts: WPPost[];

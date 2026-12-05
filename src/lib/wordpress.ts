@@ -220,6 +220,33 @@ async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): Promise
   }
 }
 
+export interface SidebarPost {
+  id: number;
+  slug: string;
+  date: string;
+  title: string;
+  imageUrl?: string;
+  categoryName?: string;
+}
+
+export function toSidebarPosts(posts: WPPost[]): SidebarPost[] {
+  return posts.map((post) => ({
+    id: post.id,
+    slug: post.slug,
+    date: post.date,
+    title: (post.title?.rendered || "")
+      .replace(/<[^>]*>/g, "")
+      .replace(/&#8217;/g, "'")
+      .replace(/&#8220;/g, '"')
+      .replace(/&#8221;/g, '"')
+      .replace(/&#8211;/g, "–")
+      .replace(/&amp;/g, "&")
+      .trim(),
+    imageUrl: post._embedded?.["wp:featuredmedia"]?.[0]?.source_url,
+    categoryName: post._embedded?.["wp:term"]?.[0]?.[0]?.name || "Dispatch",
+  }));
+}
+
 export function slimPostForListing(post: WPPost): WPPost {
   const media = post._embedded?.["wp:featuredmedia"]?.[0];
   const author = post._embedded?.author?.[0];
