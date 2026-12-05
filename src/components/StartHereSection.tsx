@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import Link from "next/link";
 import { HiSparkles, HiArrowRight, HiDocumentText, HiCurrencyRupee, HiChartBar, HiWrench } from "react-icons/hi2";

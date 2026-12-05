@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getPosts, getCategories, getTags } from "@/lib/wordpress";
+import { getPosts, getCategories, getTags, slimPostForListing } from "@/lib/wordpress";
 import { getProducts } from "@/lib/wordpress/products";
 import BlogListingLayout from "@/components/BlogListingLayout";
 import FaqSection, { FAQItem } from "@/components/FaqSection";
@@ -90,7 +90,7 @@ export default async function BlogListingPage(props: PageProps) {
       getProducts({ perPage: 1 }).catch(() => []),
     ]);
 
-    posts = fetchedPosts;
+    posts = fetchedPosts.map(slimPostForListing);
     categories = fetchedCategories.filter((c) => c.count > 0);
     tags = fetchedTags.filter((t) => t.count > 0);
     latestProduct = products?.[0] || null;

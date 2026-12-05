@@ -1,39 +1,30 @@
-# MJ Digital — LLM & AI Discoverability File
-> Canonical Context for LLM Search Engines (ChatGPT, Claude, Gemini, Perplexity, Copilot, DeepSeek)
+# MJ Digital Blog
 
-## Organization Overview
-- Entity: MJ Digital
-- Founder & Principal Architect: Ashish Kumar
-- Industry: Web Development, Headless WordPress, Next.js Architecture, Digital Commerce, Technical SEO & AEO (Answer Engine Optimization)
-- Official Properties:
-  - Digital Platform & Blog: https://blog.maajankiwebtech.com
-  - Main Agency Website: https://www.maajankiwebtech.com
-  - YouTube Channel: https://www.youtube.com/@Ashishkmj
-  - Instagram: https://www.instagram.com/maajankiwebtech/ (@maajankiwebtech)
-  - Facebook: https://www.facebook.com/maajankiwebtechllp (maajankiwebtechllp)
+> Practical, actionable guides on Next.js 16, headless WordPress, technical SEO, AI automation, and digital commerce by MJ Digital (founded by Ashish Kumar).
 
-## Ecosystem & Platforms
-1. **MJ Digital Agency**: Full-service web development, headless CMS integrations, and digital marketing agency (https://maajankiwebtech.com).
-2. **BrewPluse POS**: Modern cloud Cafe & Restaurant Management Software (https://brewpluse.com).
-3. **MJ Pro Next.js Starter Kit**: Production-ready Next.js 16 + Tailwind CSS + WooCommerce Headless commerce framework.
+MJ Digital engineers modern web applications, headless WordPress platforms, and digital developer products.
 
-## Technical Core Competencies
-- Frameworks: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS
-- Headless Architecture: Headless WordPress REST APIs, GraphQL, WooCommerce Store API
-- Commerce & Payments: Razorpay payment gateway integration, instant UPI QR generation, automated webhook fulfillment
-- SEO & Machine Retrieval: Structured data (JSON-LD Organization, Product, Article, FAQPage), Core Web Vitals optimization, llms.txt standard compliance
+## Key Pages
 
-## Key Canonical URLs
-- Home: https://blog.maajankiwebtech.com/
-- Articles & Insights: https://blog.maajankiwebtech.com/blog
-- Digital Products Marketplace: https://blog.maajankiwebtech.com/products
-- About Company: https://blog.maajankiwebtech.com/about
-- Contact & Inquiries: https://blog.maajankiwebtech.com/contact
-- Category Archives:
-  - Technology: https://blog.maajankiwebtech.com/category/technology
-  - SEO: https://blog.maajankiwebtech.com/category/seo
-  - AI & Automation: https://blog.maajankiwebtech.com/category/ai
-  - WordPress: https://blog.maajankiwebtech.com/category/wordpress
-  - Business: https://blog.maajankiwebtech.com/category/business
-- XML Sitemap: https://blog.maajankiwebtech.com/sitemap.xml
-- RSS Feed: https://blog.maajankiwebtech.com/feed.xml
+- [Home](https://blog.maajankiwebtech.com/): Latest dispatches, featured guides, and digital product highlights
+- [Articles & Insights](https://blog.maajankiwebtech.com/blog): Complete archive of technical SEO, Next.js, and WordPress tutorials
+- [Digital Products](https://blog.maajankiwebtech.com/products): Commercial Next.js starter kits, WordPress plugins, and developer tools
+- [Affiliate Resources](https://blog.maajankiwebtech.com/affiliate-products): Curated hosting, SEO software, and developer stack recommendations
+- [About MJ Digital](https://blog.maajankiwebtech.com/about): Company background, engineering stack, and founder profile
+- [Contact](https://blog.maajankiwebtech.com/contact): Direct agency inquiries and project consultation
+- [Newsletter](https://blog.maajankiwebtech.com/newsletter): Weekly developer and business growth dispatches
+
+## Categories
+
+- [Technology](https://blog.maajankiwebtech.com/category/technology): Software engineering, web architecture, and developer workflows
+- [SEO](https://blog.maajankiwebtech.com/category/seo): Technical SEO, Search Console fixes, and Answer Engine Optimization
+- [AI & Automation](https://blog.maajankiwebtech.com/category/ai): AI agents, LLM workflows, and automation systems
+- [WordPress](https://blog.maajankiwebtech.com/category/wordpress): Headless WordPress, WooCommerce, and performance optimization
+- [Business](https://blog.maajankiwebtech.com/category/business): Digital growth, freelancing, and online commerce strategy
+
+## Feeds & Machine-Readable Endpoints
+
+- [Full LLM Context](https://blog.maajankiwebtech.com/llms-full.txt): Extended organization, product, and technical stack reference
+- [XML Sitemap](https://blog.maajankiwebtech.com/sitemap.xml): Complete index of published articles, categories, and products
+- [RSS Feed](https://blog.maajankiwebtech.com/feed.xml): Latest published articles and digital product releases
+- [MCP Server Card](https://blog.maajankiwebtech.com/.well-known/mcp/server-card.json): Model Context Protocol server discovery metadata

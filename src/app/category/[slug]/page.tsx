@@ -1,4 +1,4 @@
-import { getPosts, getCategories, getTags, getCategoryBySlug } from "@/lib/wordpress";
+import { getPosts, getCategories, getTags, getCategoryBySlug, slimPostForListing } from "@/lib/wordpress";
 import BlogListingLayout from "@/components/BlogListingLayout";
 import FaqSection from "@/components/FaqSection";
 import { notFound } from "next/navigation";
@@ -128,7 +128,7 @@ export default async function CategoryArchivePage(props: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(categoryJsonLd) }}
       />
       <BlogListingLayout
-        initialPosts={posts}
+        initialPosts={posts.map(slimPostForListing)}
         categories={categories}
         tags={tags}
         activeCategoryId={category.id}

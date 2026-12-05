@@ -1,4 +1,4 @@
-import { getPosts, getCategories, getTags, getTagBySlug } from "@/lib/wordpress";
+import { getPosts, getCategories, getTags, getTagBySlug, slimPostForListing } from "@/lib/wordpress";
 import BlogListingLayout from "@/components/BlogListingLayout";
 import FaqSection from "@/components/FaqSection";
 import { notFound } from "next/navigation";
@@ -43,7 +43,7 @@ export default async function TagArchivePage(props: PageProps) {
       getTags({ perPage: 25 }),
     ]);
 
-    posts = fetchedPosts;
+    posts = fetchedPosts.map(slimPostForListing);
     categories = fetchedCategories.filter((c) => c.count > 0);
     tags = fetchedTags.filter((t) => t.count > 0);
   } catch (err) {

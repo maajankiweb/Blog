@@ -93,11 +93,11 @@ export default async function Home(props: PageProps) {
 
   const mainFeaturedPost = posts[0];
   const rightFeaturedPosts = posts.slice(1, 5);
-  // Show 8 latest published blog cards under "Latest Dispatches"
-  const latestPosts = posts.slice(5, 13);
-  // Separate trending posts to prevent heavy duplication in ticker
-  const tickerPosts = posts.length > 5 ? posts.slice(4, 12) : posts;
-  const trendingPosts = posts.slice(13, 17);
+  // Show 6 latest published blog cards (2 balanced 3-col rows) under "Latest Dispatches"
+  const latestPosts = posts.slice(5, 11);
+  // Keep ticker concise (5 items) to reduce duplicate DOM & HTML token weight
+  const tickerPosts = posts.length > 5 ? posts.slice(4, 9) : posts.slice(0, 5);
+  const trendingPosts = posts.slice(11, 14);
 
   type TopicIconComponent = React.ComponentType<{
     size?: number;

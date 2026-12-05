@@ -220,6 +220,32 @@ async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): Promise
   }
 }
 
+export function slimPostForListing(post: WPPost): WPPost {
+  const media = post._embedded?.["wp:featuredmedia"]?.[0];
+  const author = post._embedded?.author?.[0];
+  const terms = post._embedded?.["wp:term"];
+
+  return {
+    id: post.id,
+    date: post.date,
+    modified: post.modified,
+    slug: post.slug,
+    link: post.link,
+    title: post.title,
+    content: { rendered: "" },
+    excerpt: post.excerpt,
+    author: post.author,
+    featured_media: post.featured_media,
+    categories: post.categories,
+    tags: post.tags,
+    _embedded: {
+      ...(author ? { author: [{ id: author.id, name: author.name, slug: author.slug, avatar_urls: author.avatar_urls }] } : {}),
+      ...(media ? { "wp:featuredmedia": [{ id: media.id, source_url: media.source_url, alt_text: media.alt_text }] } : {}),
+      ...(terms ? { "wp:term": terms.map((group) => group.map((t) => ({ id: t.id, name: t.name, slug: t.slug, taxonomy: t.taxonomy }))) } : {}),
+    },
+  };
+}
+
 /**
  * Get posts list
  */

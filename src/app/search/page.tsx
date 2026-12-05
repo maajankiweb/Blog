@@ -1,4 +1,4 @@
-import { getPosts, getCategories } from "@/lib/wordpress";
+import { getPosts, getCategories, slimPostForListing } from "@/lib/wordpress";
 import SearchListingLayout from "@/components/SearchListingLayout";
 import FaqSection, { FAQItem } from "@/components/FaqSection";
 
@@ -50,7 +50,7 @@ export default async function SearchPage(props: PageProps) {
       getCategories({ perPage: 15 }),
     ]);
 
-    posts = fetchedPosts;
+    posts = fetchedPosts.map(slimPostForListing);
     categories = fetchedCategories.filter((c) => c.count > 0);
   } catch (err) {
     console.error("Failed to load search page data:", err);
