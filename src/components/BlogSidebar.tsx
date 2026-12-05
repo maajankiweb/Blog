@@ -639,28 +639,21 @@ export default function BlogSidebar({
               </span>
             </a>
 
-            {/* Complete Post Caption */}
-            <div className="p-4 space-y-3">
-              <div className="max-h-48 overflow-y-auto pr-1">
-                <p className="text-xs text-slate-700 leading-relaxed whitespace-pre-line">
-                  {activeIgPost.caption}
-                </p>
-              </div>
-              <div className="pt-2.5 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
-                <span className="flex items-center gap-1.5">
-                  <CalendarIcon className="w-3.5 h-3.5 text-[#DC2743]" />
-                  <span>{activeIgPost.date}</span>
-                </span>
-                <a
-                  href={activeIgPost.permalink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-bold text-[#DC2743] hover:underline"
-                >
-                  <span>Open Post</span>
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </div>
+            {/* Post Footer (Only Post, No Caption) */}
+            <div className="p-3.5 border-t border-slate-200/80 flex items-center justify-between text-xs text-slate-500">
+              <span className="flex items-center gap-1.5">
+                <CalendarIcon className="w-3.5 h-3.5 text-[#DC2743]" />
+                <span>{activeIgPost.date}</span>
+              </span>
+              <a
+                href={activeIgPost.permalink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 font-bold text-[#DC2743] hover:underline"
+              >
+                <span>Open Post</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
             </div>
           </div>
 
