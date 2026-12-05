@@ -94,8 +94,8 @@ export default async function Home(props: PageProps) {
 
   const mainFeaturedPost = posts[0];
   const rightFeaturedPosts = posts.slice(1, 5);
-  // Show 6 newest live blog cards starting from the latest post under "Latest Dispatches"
-  const latestPosts = posts.slice(0, 6);
+  // Show 20 newest live blog cards starting from the latest post under "Latest Dispatches"
+  const latestPosts = posts.slice(0, 20);
   // Breaking News ticker always starts from the newest live posts
   const tickerPosts = posts.slice(0, 5);
   const trendingPosts = posts.slice(6, 9);
