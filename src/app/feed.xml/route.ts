@@ -1,7 +1,7 @@
 import { getPosts, cleanHtmlText } from "@/lib/wordpress";
 import { getProducts } from "@/lib/wordpress/products";
 
-export const revalidate = 3600; // Cache for 1 hour
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const siteUrl = "https://blog.maajankiwebtech.com";
@@ -78,7 +78,7 @@ export async function GET() {
   return new Response(rssXml.trim(), {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=7200",
+      "Cache-Control": "public, max-age=0, s-maxage=0, must-revalidate",
       "X-Robots-Tag": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
     },
   });

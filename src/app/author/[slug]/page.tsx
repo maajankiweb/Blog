@@ -9,6 +9,8 @@ import { Metadata } from "next";
 
 type Params = Promise<{ slug: string }>;
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Params;
 }

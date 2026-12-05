@@ -27,6 +27,8 @@ import { HiCheckBadge, HiShoppingBag } from "react-icons/hi2";
 
 type Params = Promise<{ slug: string }>;
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Params;
 }

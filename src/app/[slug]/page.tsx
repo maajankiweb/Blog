@@ -24,6 +24,8 @@ import { FaFacebookF, FaLinkedinIn, FaXTwitter, FaPinterestP, FaWhatsapp, FaTele
 
 type Params = Promise<{ slug: string }>;
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Params;
 }

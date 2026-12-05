@@ -6,6 +6,8 @@ import FaqSection, { FAQItem } from "@/components/FaqSection";
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>;
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   searchParams: SearchParams;
 }

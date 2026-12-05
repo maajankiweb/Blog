@@ -2,6 +2,8 @@ import { getPosts, getCategories } from '@/lib/wordpress';
 import { getProducts } from '@/lib/wordpress/products';
 import type { MetadataRoute } from 'next';
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = 'https://blog.maajankiwebtech.com';
   const currentDate = new Date();

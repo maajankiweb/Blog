@@ -199,13 +199,13 @@ function getLocalTags(): WPTag[] {
 async function fetchAPI<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
   const url = `${API_URL}${endpoint}`;
   
-  // Set default revalidation time to 1 hour (3600 seconds)
+  // Fetch fresh WordPress content on every request so new posts appear immediately
   const defaultHeaders = { 'Content-Type': 'application/json' };
   const mergedOptions: RequestInit = {
     signal: AbortSignal.timeout(8000),
     ...options,
     headers: { ...defaultHeaders, ...options.headers },
-    next: { revalidate: 3600, ...(options.next || {}) },
+    next: { revalidate: 0, ...(options.next || {}) },
   };
 
   try {
@@ -496,7 +496,7 @@ async function fetchAPIWithHeaders<T>(endpoint: string, options: RequestInit = {
     signal: AbortSignal.timeout(8000),
     ...options,
     headers: { ...defaultHeaders, ...options.headers },
-    next: { revalidate: 3600, ...(options.next || {}) },
+    next: { revalidate: 0, ...(options.next || {}) },
   };
 
   const res = await fetch(url, mergedOptions);
