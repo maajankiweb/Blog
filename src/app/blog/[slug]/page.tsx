@@ -129,11 +129,11 @@ export default async function PostPage(props: PageProps) {
         primaryCategory 
           ? getPosts({ category: primaryCategory.id, perPage: 4 }) 
           : getPosts({ perPage: 4 }),
-        getCategories({ perPage: 15 }).catch(() => []),
+        getCategories({ perPage: 100 }).catch(() => []),
       ]);
       
       comments = fetchedComments;
-      categories = (fetchedCategories || []).filter((c) => c.count > 0);
+      categories = (fetchedCategories || []).filter((c) => c.slug !== "uncategorized");
       relatedPosts = fetchedRelated
         .filter((p) => p.id !== post!.id)
         .slice(0, 3);

@@ -39,12 +39,12 @@ export default async function TagArchivePage(props: PageProps) {
         tag: tag.id,
         perPage: 12,
       }),
-      getCategories({ perPage: 15 }),
+      getCategories({ perPage: 100 }),
       getTags({ perPage: 25 }),
     ]);
 
     posts = fetchedPosts.map(slimPostForListing);
-    categories = fetchedCategories.filter((c) => c.count > 0);
+    categories = fetchedCategories.filter((c) => c.slug !== "uncategorized");
     tags = fetchedTags.filter((t) => t.count > 0);
   } catch (err) {
     console.error("Failed to load tag page data:", err);

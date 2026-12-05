@@ -62,7 +62,7 @@ export default async function CategoryArchivePage(props: PageProps) {
         category: category.id,
         perPage: 12,
       }),
-      getCategories({ perPage: 15 }),
+      getCategories({ perPage: 100 }),
       getTags({ perPage: 25 }),
     ]);
 
@@ -74,7 +74,7 @@ export default async function CategoryArchivePage(props: PageProps) {
       posts = fallbackAll;
     }
 
-    categories = fetchedCategories.filter((c) => c.count > 0);
+    categories = fetchedCategories.filter((c) => c.slug !== "uncategorized");
     tags = fetchedTags.filter((t) => t.count > 0);
   } catch (err) {
     console.error("Failed to load category page data:", err);

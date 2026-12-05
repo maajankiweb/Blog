@@ -82,10 +82,10 @@ export default async function Home(props: PageProps) {
   try {
     const [fetchedPosts, fetchedCategories] = await Promise.all([
       getPosts({ category: activeCategoryId, tag: activeTagId, perPage: 20 }),
-      getCategories({ perPage: 15 }),
+      getCategories({ perPage: 100 }),
     ]);
     posts = fetchedPosts;
-    categories = fetchedCategories.filter((cat) => cat.count > 0);
+    categories = fetchedCategories.filter((cat) => cat.slug !== "uncategorized");
   } catch (err) {
     console.error("Error fetching homepage data:", err);
     errorMsg =

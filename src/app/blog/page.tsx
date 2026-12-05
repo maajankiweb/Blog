@@ -85,13 +85,13 @@ export default async function BlogListingPage(props: PageProps) {
         tag: activeTagId,
         perPage: 20,
       }),
-      getCategories({ perPage: 15 }),
+      getCategories({ perPage: 100 }),
       getTags({ perPage: 25 }),
       getProducts({ perPage: 1 }).catch(() => []),
     ]);
 
     posts = fetchedPosts.map(slimPostForListing);
-    categories = fetchedCategories.filter((c) => c.count > 0);
+    categories = fetchedCategories.filter((c) => c.slug !== "uncategorized");
     tags = fetchedTags.filter((t) => t.count > 0);
     latestProduct = products?.[0] || null;
   } catch (err) {

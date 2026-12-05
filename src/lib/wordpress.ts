@@ -94,6 +94,7 @@ export interface WPCategory {
   slug: string;
   count: number;
   description: string;
+  parent?: number;
 }
 
 export interface WPTag {
